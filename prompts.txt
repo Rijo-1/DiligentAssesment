@@ -1,0 +1,59 @@
+Prompt 1: Generate Synthetic Data
+
+"Act as a senior data engineer. Generate 5 synthetic e-commerce datasets in CSV format, ensuring relational integrity. The schema must be as follows:
+
+1.  categories.csv (Approx 5 rows)
+    - `category_id` (Integer, Primary Key)
+    - `category_name` (String, e.g., 'Electronics', 'Apparel', 'Books')
+
+2.  users.csv (Approx 50 rows)
+    - `user_id` (Integer, Primary Key)
+    - `name` (String)
+    - `email` (String, unique)
+
+3.  products.csv (Approx 100 rows)
+    - `product_id` (Integer, Primary Key)
+    - `product_name` (String)
+    - `category_id` (Integer, Foreign Key to `categories.category_id`)
+    - `price` (Decimal, 2 decimal places)
+
+4.  orders.csv (Approx 200 rows)
+    - `order_id` (Integer, Primary Key)
+    - `user_id` (Integer, Foreign Key to `users.user_id`)
+    - `order_date` (Datetime, ISO format)
+    - `status` (String, from a list: 'Shipped', 'Pending', 'Cancelled')
+
+5.  order_items.csv (Approx 500 rows)
+    - `item_id` (Integer, Primary Key)
+    - `order_id` (Integer, Foreign Key to `orders.order_id`)
+    - `product_id` (Integer, Foreign Key to `products.product_id`)
+    - `quantity` (Integer)
+
+Ensure all Foreign Keys are valid and refer to existing Primary Keys. Provide the output in 5 separate, copyable CSV-formatted blocks."
+
+---
+
+Prompt 2: Ingest Data into SQLite
+
+"Generate a Python script named `ingest.py`. This script must use the `sqlite3` and `csv` modules to perform the following tasks:
+
+1.  Create and connect to a new SQLite database file named `ecommerce.db`.
+2.  Create the five tables (`categories`, `users`, `products`, `orders`, `order_items`) using the exact schemas from the CSV files, applying appropriate SQL data types (e.g., INTEGER, TEXT, REAL, DATETIME). Use `CREATE TABLE IF NOT EXISTS` for idempotency.
+3.  Open each of the 5 CSV files.
+4.  Iterate through the rows of each CSV (skipping the header row) and insert the data into its corresponding SQLite table.
+5.  Commit the transactions and securely close the database connection."
+
+---
+
+Prompt 3: Generate SQL Query
+
+"Generate a single, complex SQL query for our `ecommerce.db` (SQLite syntax) to answer the following business question: **'Who are the top 5 most valuable customers by total revenue from *shipped* orders?'**
+
+The query must:
+1.  Join `users`, `orders`, `order_items`, and `products`.
+2.  Filter *only* for orders where the `status` is 'Shipped'.
+3.  Calculate the total revenue for each user by summing (`order_items.quantity` * `products.price`).
+4.  Group the results by customer `name`.
+5.  Order the results by the calculated `total_revenue` in descending order.
+6.  Limit the final output to the top 5 customers.
+7.  The final output columns should be the customer's `name` and their `total_revenue`."
